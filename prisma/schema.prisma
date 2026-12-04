@@ -1,0 +1,182 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Severity {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum BugCategory {
+  UI_UX
+  FUNCTIONAL
+  PERFORMANCE
+  SECURITY
+  API_INTEGRATION
+  DATABASE
+  AUTHENTICATION_AUTHORIZATION
+  INFRASTRUCTURE_DEPLOYMENT
+  COMPATIBILITY
+  OTHER
+}
+
+enum TicketStatus {
+  NEW
+  TRIAGED
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum AIExecutionStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+model BugReport {
+  id String @id @default(cuid())
+
+  // Original user submission
+  title            String
+  description      String
+  expectedBehavior String?
+  actualBehavior   String?
+  stepsToReproduce String?
+  environment      String?
+  errorMessage     String?
+  attachmentUrl    String?
+
+  // Relationships
+  executions AIExecution[]
+  analyses   AIAnalysis[]
+  ticket     Ticket?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+model AIExecution {
+  id          String @id @default(cuid())
+  bugReportId String
+
+  // Execution details
+  status        AIExecutionStatus @default(RUNNING)
+  provider      String            @default("openai")
+  model         String
+  attemptNumber Int               @default(1)
+
+  // Execution timing
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+  durationMs  Int?
+
+  // Usage metrics
+  inputTokens  Int?
+  outputTokens Int?
+
+  // Failure information
+  errorCode    String?
+  errorMessage String?
+
+  // Relationships
+  bugReport BugReport   @relation(fields: [bugReportId], references: [id], onDelete: Cascade)
+  analysis  AIAnalysis?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+
+  @@unique([bugReportId, attemptNumber])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model AIAnalysis {
+  id          String @id @default(cuid())
+  bugReportId String
+  executionId String @unique
+
+  // AI classification
+  severity Severity
+  category BugCategory
+
+  // AI-generated ticket content
+  suggestedTitle       String
+  suggestedDescription String
+  suggestedSteps       String?
+
+  // Missing information
+  missingInformation String[] @default([])
+
+  // AI explanations
+  severityReasoning String
+  categoryReasoning String
+  analysisSummary   String
+
+  // Estimated confidence, not a guarantee
+  confidenceScore Float?
+
+  // Relationships
+  bugReport BugReport   @relation(fields: [bugReportId], references: [id], onDelete: Cascade)
+  execution AIExecution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+  ticket    Ticket?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+
+  @@index([bugReportId])
+  @@index([severity])
+  @@index([category])
+  @@index([createdAt])
+}
+
+model Ticket {
+  id String @id @default(cuid())
+
+  // Final, human-approved ticket content
+  title            String
+  description      String
+  expectedBehavior String?
+  actualBehavior   String?
+  stepsToReproduce String?
+  environment      String?
+  errorMessage     String?
+
+  // Final classification
+  severity Severity
+  category BugCategory
+  status   TicketStatus @default(TRIAGED)
+
+  // Relationships
+  bugReportId String @unique
+  analysisId  String @unique
+
+  bugReport BugReport  @relation(fields: [bugReportId], references: [id], onDelete: Cascade)
+  analysis  AIAnalysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+
+  // Approval and timestamps
+  approvedAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Dashboard and filtering indexes
+  @@index([status])
+  @@index([severity])
+  @@index([category])
+  @@index([createdAt])
+}
