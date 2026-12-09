@@ -1,6 +1,40 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 
 import { AppHeader } from "@/components/layout/app-header";
 import { AppShell } from "@/components/layout/app-shell";
+import { DashboardView } from "@/features/dashboard/components/dashboard-view";
+import { getDashboardData } from "@/features/dashboard/services/dashboard.service";
+import { Skeleton } from "@/components/ui/skeleton";
+
+async function DashboardContent() {
+  // Wait for an incoming request before accessing the database.
+  await connection();
+
+  const dashboardData = await getDashboardData();
+
+  return <DashboardView data={dashboardData} />;
+}
+
+function DashboardLoading() {
+  return (
+    <div className="space-y-8">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {Array.from({ length: 4 }).map((_, index) => (
+          <Skeleton key={index} className="h-28 rounded-xl" />
+        ))}
+      </div>
+
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Skeleton className="h-64 rounded-xl" />
+        <Skeleton className="h-64 rounded-xl" />
+      </div>
+
+      <Skeleton className="h-64 rounded-xl" />
+      <Skeleton className="h-80 rounded-xl" />
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -13,19 +47,9 @@ export default function Home() {
           actionHref="/bugs/new"
         />
 
-        <section className="rounded-xl border border-border bg-white p-8">
-          <div className="flex flex-col items-center justify-center py-12 text-center">
-            <h2 className="text-lg font-semibold text-slate-900">
-              Welcome to BugTriage AI
-            </h2>
-
-            <p className="mt-2 max-w-md text-sm text-muted-foreground">
-              Your workspace is ready. Soon, you&apos;ll be able to monitor
-              bug reports, review AI-powered triage recommendations,
-              and manage your team&apos;s tickets here.
-            </p>
-          </div>
-        </section>
+        <Suspense fallback={<DashboardLoading />}>
+          <DashboardContent />
+        </Suspense>
       </div>
     </AppShell>
   );
