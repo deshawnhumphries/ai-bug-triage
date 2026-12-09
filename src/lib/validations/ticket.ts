@@ -43,3 +43,4 @@ export const ticketSchema = z.object({
 });
 
 export type TicketInput = z.infer<typeof ticketSchema>;
+export type TicketStatus = z.infer<typeof ticketStatusSchema>;
