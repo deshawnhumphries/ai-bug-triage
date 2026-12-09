@@ -67,3 +67,5 @@ export const aiAnalysisSchema = z.object({
 });
 
 export type AIAnalysisOutput = z.infer<typeof aiAnalysisSchema>;
+export type Severity = z.infer<typeof severitySchema>;
+export type BugCategory = z.infer<typeof bugCategorySchema>;

@@ -7,6 +7,8 @@ export {
   severitySchema,
   bugCategorySchema,
   aiAnalysisSchema,
+  type Severity,
+  type BugCategory,
   type AIAnalysisOutput,
 } from "@/lib/validations/ai-analysis";
 

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/database/prisma";
+import { handleApiError } from "@/lib/errors/error-response";
 
 export async function GET() {
   try {
@@ -11,14 +12,6 @@ export async function GET() {
       message: "Database connection successful",
     });
   } catch (error) {
-    console.error("Database health check failed:", error);
-
-    return NextResponse.json(
-      {
-        status: "error",
-        message: "Database connection failed",
-      },
-      { status: 500 },
-    );
+    return handleApiError(error);
   }
 }
