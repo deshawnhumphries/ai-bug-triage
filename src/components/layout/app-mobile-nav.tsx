@@ -1,4 +1,6 @@
+"use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import {
   Bug,
@@ -16,9 +18,15 @@ const navigationItems = [
 ];
 
 export function AppMobileNav() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  function closeMenu() {
+    setIsOpen(false);
+  }
+
   return (
     <header className="flex h-16 items-center justify-between border-b border-border bg-white px-4 md:hidden">
-      <Link href="/" className="flex items-center gap-2">
+      <Link href="/" onClick={closeMenu} className="flex items-center gap-2">
         <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-white">
           <Bug className="size-5" />
         </span>
@@ -27,41 +35,48 @@ export function AppMobileNav() {
         </span>
       </Link>
 
-      <details className="relative">
-        <summary
-          aria-label="Open navigation menu"
-          className="flex size-10 cursor-pointer list-none items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 [&::-webkit-details-marker]:hidden"
+      <div className="relative">
+        <button
+          type="button"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen((current) => !current)}
+          className="flex size-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"
         >
           <Menu className="size-5" />
-        </summary>
+        </button>
 
-        <nav className="absolute right-0 top-12 z-50 w-56 rounded-lg border border-border bg-white p-2 shadow-lg">
-          {navigationItems.map((item) => {
-            const Icon = item.icon;
+        {isOpen && (
+          <nav className="absolute right-0 top-12 z-50 w-56 rounded-lg border border-border bg-white p-2 shadow-lg">
+            {navigationItems.map((item) => {
+              const Icon = item.icon;
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-100"
-              >
-                <Icon className="size-[18px]" />
-                {item.label}
-              </Link>
-            );
-          })}
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeMenu}
+                  className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-100"
+                >
+                  <Icon className="size-[18px]" />
+                  {item.label}
+                </Link>
+              );
+            })}
 
-          <div className="my-2 border-t border-border" />
+            <div className="my-2 border-t border-border" />
 
-          <Link
-            href="/settings"
-            className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-100"
-          >
-            <Settings className="size-[18px]" />
-            Settings
-          </Link>
-        </nav>
-      </details>
+            <Link
+              href="/settings"
+              onClick={closeMenu}
+              className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-100"
+            >
+              <Settings className="size-[18px]" />
+              Settings
+            </Link>
+          </nav>
+        )}
+      </div>
     </header>
   );
 }
