@@ -88,6 +88,33 @@ describe("demoProvider.analyzeBugReport", () => {
     expect(result.severity).toBe("HIGH");
   });
 
+  it("classifies login failures as high severity", async () => {
+    const result = await demoProvider.analyzeBugReport({
+      title: "Users cannot sign in",
+      description: "Users are unable to sign in to the application.",
+    });
+
+    expect(result.severity).toBe("HIGH");
+  });
+
+  it("classifies login failures as authentication issues", async () => {
+    const result = await demoProvider.analyzeBugReport({
+      title: "Login button does not respond",
+      description: "Clicking the login button prevents users from signing in.",
+    });
+
+    expect(result.category).toBe("AUTHENTICATION_AUTHORIZATION");
+  });
+
+  it("classifies critical system outages correctly", async () => {
+    const result = await demoProvider.analyzeBugReport({
+      title: "System-wide outage",
+      description: "The application is experiencing a system-wide outage.",
+    });
+
+    expect(result.severity).toBe("CRITICAL");
+  });
+
   it("classifies API-related reports correctly", async () => {
     const result = await demoProvider.analyzeBugReport({
       title: "API endpoint returns an error",

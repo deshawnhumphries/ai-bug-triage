@@ -8,6 +8,8 @@ import type { BugReportInput } from "@/lib/validations/bug-report";
 import type { AIAnalysisOutput } from "@/lib/validations/ai-analysis";
 
 export const openAIProvider: AIProvider = {
+  name: "openai",
+  model: "gpt-4o-mini",
   async analyzeBugReport(
     bugReport: BugReportInput,
   ): Promise<AIAnalysisOutput> {

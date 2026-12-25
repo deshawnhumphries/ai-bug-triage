@@ -16,6 +16,8 @@ export function BugReportForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [submittedId, setSubmittedId] = useState("");
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [analysisError, setAnalysisError] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -93,6 +95,36 @@ export function BugReportForm() {
     }
   }
 
+  async function handleAnalyze() {
+    setIsAnalyzing(true);
+    setAnalysisError("");
+
+    try {
+      const response = await fetch(
+        `/api/bugs/${submittedId}/analyze`,
+        { method: "POST" },
+      );
+
+      const responseData = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          responseData.message || "Unable to analyze this bug report.",
+        );
+      }
+
+      router.push(`/bugs/${submittedId}/review`);
+    } catch (error) {
+      setAnalysisError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setIsAnalyzing(false);
+    }
+  }
+  
   if (submittedId) {
     return (
       <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-6">
@@ -101,26 +133,47 @@ export function BugReportForm() {
         </h2>
 
         <p className="mt-2 text-sm text-emerald-800">
-          Your original bug report has been saved. AI analysis will be
-          available when the triage workflow is implemented.
+          Your bug report has been saved successfully. You can now
+          proceed with AI-powered triage.
         </p>
 
         <p className="mt-3 text-xs text-emerald-800">
           Report ID: <span className="font-mono">{submittedId}</span>
         </p>
 
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Button onClick={() => setSubmittedId("")}>
-            Submit another report
-          </Button>
-
-          <Button variant="outline" onClick={() => router.push("/")}>
-            Return to dashboard
-          </Button>
+      {analysisError && (
+        <div
+          role="alert"
+          className="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+        >
+          {analysisError}
         </div>
+      )}
+
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Button onClick={handleAnalyze} disabled={isAnalyzing}>
+          {isAnalyzing ? "Analyzing..." : "Analyze with AI"}
+        </Button>
+
+        <Button
+          variant="outline"
+          onClick={() => setSubmittedId("")}
+          disabled={isAnalyzing}
+        >
+          Submit another report
+        </Button>
+
+        <Button
+          variant="outline"
+          onClick={() => router.push("/")}
+          disabled={isAnalyzing}
+        >
+          Return to dashboard
+        </Button>
       </div>
-    );
-  }
+            </div>
+          );
+        }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">

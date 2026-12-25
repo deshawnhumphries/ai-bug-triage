@@ -3,6 +3,8 @@ import type { BugReportInput } from "@/lib/validations/bug-report";
 import type { AIAnalysisOutput } from "@/lib/validations/ai-analysis";
 
 export const demoProvider: AIProvider = {
+  name: "demo",
+  model: "rule-based-demo",
   async analyzeBugReport(
     bugReport: BugReportInput,
   ): Promise<AIAnalysisOutput> {
@@ -15,21 +17,33 @@ export const demoProvider: AIProvider = {
       .join(" ")
       .toLowerCase();
 
+    
     const hasSecurityTerms =
       /security|unauthorized|permission|exposed|vulnerability/.test(text);
+
+    const hasAuthenticationTerms =
+      /login|log in|sign[- ]in|authentication|authorization|password/.test(text);
+
+    const hasCriticalImpactTerms =
+      /system[- ]wide outage|complete outage|data loss|data corruption|major security breach/.test(
+        text,
+      );
+
+    const hasHighImpactTerms =
+      /crash|crashes|crashed|unavailable|outage|cannot access|cannot sign in|can't sign in|unable to sign in|cannot log in|can't log in|unable to log in|login blocked|authentication failure|service unavailable/.test(
+        text,
+      );
 
     const hasPerformanceTerms =
       /slow|timeout|performance|latency|unresponsive/.test(text);
 
-    const hasCrashTerms =
-      /crash|crashes|crashed|unavailable|outage|cannot access/.test(text);
-
     const hasApiTerms =
       /\b(api|endpoint|request|response|integration|http)\b/.test(text);
 
-    const severity: AIAnalysisOutput["severity"] = hasSecurityTerms
+    const severity: AIAnalysisOutput["severity"] = hasSecurityTerms ||
+      hasCriticalImpactTerms
       ? "CRITICAL"
-      : hasCrashTerms
+      : hasHighImpactTerms
         ? "HIGH"
         : hasPerformanceTerms
           ? "MEDIUM"
@@ -37,14 +51,14 @@ export const demoProvider: AIProvider = {
 
     const category: AIAnalysisOutput["category"] = hasSecurityTerms
       ? "SECURITY"
-      : hasPerformanceTerms
-        ? "PERFORMANCE"
-        : hasApiTerms
-          ? "API_INTEGRATION"
+      : hasAuthenticationTerms
+        ? "AUTHENTICATION_AUTHORIZATION"
+        : hasPerformanceTerms
+          ? "PERFORMANCE"
           : /database|query|sql|record/.test(text)
             ? "DATABASE"
-            : /login|authentication|authorization|password/.test(text)
-              ? "AUTHENTICATION_AUTHORIZATION"
+            : hasApiTerms
+              ? "API_INTEGRATION"
               : /button|layout|display|visual|screen|interface/.test(text)
                 ? "UI_UX"
                 : "FUNCTIONAL";

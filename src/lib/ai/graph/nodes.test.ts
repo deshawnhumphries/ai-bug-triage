@@ -45,6 +45,8 @@ describe("analyzeBugNode", () => {
 
   it("returns validated analysis when the provider succeeds", async () => {
     const provider: AIProvider = {
+      name: "demo",
+      model: "rule-based-demo",
       analyzeBugReport: vi.fn().mockResolvedValue(validAnalysis),
     };
 
@@ -59,6 +61,8 @@ describe("analyzeBugNode", () => {
 
   it("returns an error when the provider fails", async () => {
     const provider: AIProvider = {
+      name: "demo",
+      model: "rule-based-demo",
       analyzeBugReport: vi
         .fn()
         .mockRejectedValue(new Error("Provider unavailable")),
@@ -74,6 +78,8 @@ describe("analyzeBugNode", () => {
 
   it("returns an error when the provider returns invalid analysis", async () => {
     const provider: AIProvider = {
+      name: "demo",
+      model: "rule-based-demo",
       analyzeBugReport: vi.fn().mockResolvedValue({
         ...validAnalysis,
         severity: "URGENT",
@@ -90,6 +96,8 @@ describe("analyzeBugNode", () => {
 
   it("handles unexpected non-Error failures", async () => {
     const provider: AIProvider = {
+      name: "demo",
+      model: "rule-based-demo",
       analyzeBugReport: vi.fn().mockRejectedValue("Unexpected failure"),
     };
 

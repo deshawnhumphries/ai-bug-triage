@@ -6,8 +6,8 @@ import {
 } from "lucide-react";
 
 import { MetricCard } from "@/components/features/metric-card";
-import { SeverityBadge } from "@/components/features/severity-badge";
-import { TicketStatusBadge } from "@/components/features/ticket-status-badge";
+import { SeverityBadge } from "@/components/ui/severity-badge";
+import { TicketStatusBadge } from "@/components/ui/ticket-status-badge";
 import type { getDashboardData } from "@/features/dashboard/services/dashboard.service";
 
 type DashboardData = Awaited<ReturnType<typeof getDashboardData>>;
