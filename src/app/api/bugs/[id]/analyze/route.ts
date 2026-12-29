@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import { analyzeBugReport } from "@/features/ai-triage/services/ai-triage.service";
 import { handleApiError } from "@/lib/errors/error-response";
 
+export const maxDuration = 120;
+
 type RouteContext = {
   params: Promise<{ id: string }>;
 };

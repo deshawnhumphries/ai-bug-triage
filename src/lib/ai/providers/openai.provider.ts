@@ -19,11 +19,13 @@ export const openAIProvider: AIProvider = {
       );
     }
 
-    const model = new ChatOpenAI({
-      model: "gpt-4o-mini",
-      temperature: 0,
-      apiKey: env.OPENAI_API_KEY,
-    });
+  const model = new ChatOpenAI({
+    model: "gpt-4o-mini",
+    temperature: 0,
+    apiKey: env.OPENAI_API_KEY,
+    timeout: 60_000,
+    maxRetries: 0,
+  });
 
     const structuredModel = model.withStructuredOutput(aiAnalysisSchema);
 
