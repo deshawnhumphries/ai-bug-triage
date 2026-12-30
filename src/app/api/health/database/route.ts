@@ -8,7 +8,6 @@ export async function GET() {
 
     return NextResponse.json({
       status: "connected",
-      database: "Neon PostgreSQL",
       message: "Database connection successful",
     });
   } catch (error) {

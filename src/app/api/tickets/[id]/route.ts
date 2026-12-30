@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { parseJsonBody } from "@/lib/http/parse-json-body";
 
 import {
   getTicketById,
@@ -14,10 +15,7 @@ type RouteContext = {
   }>;
 };
 
-export async function GET(
-  _request: Request,
-  { params }: RouteContext,
-) {
+export async function GET(_request: Request, { params }: RouteContext) {
   try {
     const { id } = await params;
     const ticket = await getTicketById(id);
@@ -31,13 +29,10 @@ export async function GET(
   }
 }
 
-export async function PUT(
-  request: Request,
-  { params }: RouteContext,
-) {
+export async function PUT(request: Request, { params }: RouteContext) {
   try {
     const { id } = await params;
-    const body = await request.json();
+    const body = await parseJsonBody(request);
 
     const validation = ticketUpdateSchema.safeParse(body);
 

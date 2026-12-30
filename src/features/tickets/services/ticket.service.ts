@@ -8,10 +8,7 @@ import type {
   TicketUpdateInput,
 } from "@/lib/validations/ticket";
 
-export async function approveTicket(
-  bugReportId: string,
-  input: TicketInput,
-) {
+export async function approveTicket(bugReportId: string, input: TicketInput) {
   try {
     return await prisma.$transaction(async (tx) => {
       const bugReport = await tx.bugReport.findUnique({
@@ -90,6 +87,7 @@ export async function approveTicket(
 
 export async function getTickets() {
   return prisma.ticket.findMany({
+    take: 100,
     orderBy: {
       updatedAt: "desc",
     },
@@ -122,20 +120,13 @@ export async function getTicketById(ticketId: string) {
   });
 
   if (!ticket) {
-    throw new AppError(
-      "Ticket not found.",
-      404,
-      "TICKET_NOT_FOUND",
-    );
+    throw new AppError("Ticket not found.", 404, "TICKET_NOT_FOUND");
   }
 
   return ticket;
 }
 
-export async function updateTicket(
-  ticketId: string,
-  input: TicketUpdateInput,
-) {
+export async function updateTicket(ticketId: string, input: TicketUpdateInput) {
   const existingTicket = await prisma.ticket.findUnique({
     where: {
       id: ticketId,
@@ -146,11 +137,7 @@ export async function updateTicket(
   });
 
   if (!existingTicket) {
-    throw new AppError(
-      "Ticket not found.",
-      404,
-      "TICKET_NOT_FOUND",
-    );
+    throw new AppError("Ticket not found.", 404, "TICKET_NOT_FOUND");
   }
 
   return prisma.ticket.update({
@@ -185,11 +172,7 @@ export async function updateTicketStatus(
   });
 
   if (!existingTicket) {
-    throw new AppError(
-      "Ticket not found.",
-      404,
-      "TICKET_NOT_FOUND",
-    );
+    throw new AppError("Ticket not found.", 404, "TICKET_NOT_FOUND");
   }
 
   return prisma.ticket.update({

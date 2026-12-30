@@ -10,10 +10,7 @@ type RouteContext = {
   }>;
 };
 
-export async function PATCH(
-  request: Request,
-  { params }: RouteContext,
-) {
+export async function PATCH(request: Request, { params }: RouteContext) {
   try {
     const { id } = await params;
     const body = await request.json();
@@ -31,10 +28,7 @@ export async function PATCH(
       );
     }
 
-    const ticket = await updateTicketStatus(
-      id,
-      validation.data,
-    );
+    const ticket = await updateTicketStatus(id, validation.data);
 
     return NextResponse.json({
       status: "success",
