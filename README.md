@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BugTriage AI
 
-## Getting Started
+**AI-Powered Bug Report Triage and Ticket Management**
 
-First, run the development server:
+BugTriage AI is a full-stack, AI-native application that transforms incomplete software bug reports into structured, prioritized, developer-ready tickets.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+It combines AI-assisted analysis with human review, helping engineering teams improve bug report quality and streamline their triage workflow.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[**Launch the BugTriage AI Live Demo →**](https://bugtriage-ai.vercel.app)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Application Preview
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+![BugTriage AI Dashboard](public/images/dashboard.png)
 
-## Learn More
+## Key Features
 
-To learn more about Next.js, take a look at the following resources:
+- **Bug Report Submission:** Capture bug descriptions, expected and actual behavior, reproduction steps, environment details, and error messages.
+- **AI-Powered Triage:** Analyze reports and recommend severity levels and bug categories.
+- **Missing Information Detection:** Identify information that would help developers investigate and reproduce issues.
+- **AI-Generated Suggestions:** Generate structured ticket titles, descriptions, and suggested reproduction steps based on supplied information.
+- **Human-in-the-Loop Review:** Review and edit AI-generated recommendations before approving tickets.
+- **Ticket Management:** Track tickets through New, Triaged, In Progress, Resolved, and Closed statuses.
+- **Operational Dashboard:** View ticket metrics, severity distribution, category breakdowns, and recent activity.
+- **Provider Abstraction:** Switch between a deterministic demo provider and an optional OpenAI provider.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Technology Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Area | Technologies |
+|---|---|
+| Frontend | React, Next.js, TypeScript |
+| Styling | Tailwind CSS, shadcn/ui |
+| Backend | Next.js App Router, Route Handlers |
+| AI Integration | LangChain.js, OpenAI |
+| Workflow Orchestration | LangGraph.js |
+| Database | PostgreSQL, Neon |
+| ORM | Prisma |
+| Validation | Zod |
+| Testing | Vitest |
+| Deployment | Vercel |
 
-## Deploy on Vercel
+## AI Architecture
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+BugTriage AI uses a controlled LangGraph
