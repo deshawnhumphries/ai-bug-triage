@@ -16,7 +16,10 @@ async function BugReportContent({
   const params = await searchParams;
   const isSample = params.sample === "true";
 
-  return <BugReportForm isSample={isSample} />;
+  return <BugReportForm
+          key={isSample ? "sample" : "blank"}
+          isSample={isSample}
+        />;
 }
 
 export default function NewBugReportPage({
