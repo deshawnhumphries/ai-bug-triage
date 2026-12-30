@@ -5,6 +5,7 @@ import {
   Ticket,
 } from "lucide-react";
 
+import Link from "next/link";
 import { MetricCard } from "@/components/features/metric-card";
 import { SeverityBadge } from "@/components/ui/severity-badge";
 import { TicketStatusBadge } from "@/components/ui/ticket-status-badge";
@@ -58,6 +59,47 @@ export function DashboardView({ data }: { data: DashboardData }) {
 
   return (
     <div className="space-y-8">
+
+    {/* Welcome and demo actions */}
+    <section className="rounded-xl border border-border bg-white p-6">
+      <div className="max-w-3xl">
+        <p className="text-sm font-semibold text-blue-600">
+          AI-POWERED BUG TRIAGE
+        </p>
+
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+          Turn bug reports into actionable tickets.
+        </h2>
+
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">
+          BugTriage AI analyzes bug reports, identifies severity and
+          category, recommends next steps, and prepares developer-ready
+          tickets for human review.
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            href="/bugs/new?sample=true"
+            className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Try a Sample Bug Report
+          </Link>
+
+          <Link
+            href="/bugs/new"
+            className="inline-flex h-10 items-center justify-center rounded-md border border-input bg-white px-4 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-50"
+          >
+            Submit Your Own Bug
+          </Link>
+        </div>
+
+        <p className="mt-4 text-xs text-muted-foreground">
+          Demo mode is available without an OpenAI API key. You can
+          explore the complete submission, triage, and review workflow.
+        </p>
+      </div>
+    </section>
+
       {/* Summary metrics */}
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard

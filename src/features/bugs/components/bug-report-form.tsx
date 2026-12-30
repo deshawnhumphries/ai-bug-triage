@@ -9,7 +9,27 @@ import { Button } from "@/components/ui/button";
 
 type FormErrors = Record<string, string>;
 
-export function BugReportForm() {
+type BugReportFormProps = {
+  isSample?: boolean;
+};
+
+const sampleBugReport = {
+  title: "Login button does not respond",
+  description:
+    "When a user enters valid login credentials and clicks the Login button, nothing happens. The page remains on the login screen, no error message is displayed, and the user cannot access the application.",
+  expectedBehavior:
+    "The user should be authenticated and redirected to the dashboard.",
+  actualBehavior:
+    "The login button appears to respond to clicks, but no request is submitted and the user remains on the login page.",
+  stepsToReproduce:
+    "1. Navigate to the login page.\n2. Enter a valid email address and password.\n3. Click the Login button.\n4. Observe that the page does not change.",
+  environment:
+    "Chrome browser, Windows 11, desktop application.",
+  errorMessage:
+    "No visible error message. The issue may be related to the login form submission handler.",
+};
+
+export function BugReportForm({ isSample = false }: BugReportFormProps) {
   const router = useRouter();
 
   const [errors, setErrors] = useState<FormErrors>({});
@@ -195,6 +215,7 @@ export function BugReportForm() {
           <Input
             id="title"
             name="title"
+            defaultValue={isSample ? sampleBugReport.title : ""}
             placeholder="e.g. Login button does not respond"
             aria-invalid={!!errors.title}
             disabled={isSubmitting}
@@ -213,6 +234,7 @@ export function BugReportForm() {
           <Textarea
             id="description"
             name="description"
+            defaultValue={isSample ? sampleBugReport.description : ""}
             rows={5}
             placeholder="Describe what happened and any relevant context..."
             aria-invalid={!!errors.description}
@@ -242,6 +264,7 @@ export function BugReportForm() {
           <Textarea
             id="expectedBehavior"
             name="expectedBehavior"
+            defaultValue={isSample ? sampleBugReport.expectedBehavior : ""}
             rows={3}
             placeholder="What should have happened?"
             disabled={isSubmitting}
@@ -255,6 +278,7 @@ export function BugReportForm() {
           <Textarea
             id="actualBehavior"
             name="actualBehavior"
+            defaultValue={isSample ? sampleBugReport.actualBehavior : ""}
             rows={3}
             placeholder="What happened instead?"
             disabled={isSubmitting}
@@ -268,6 +292,7 @@ export function BugReportForm() {
           <Textarea
             id="stepsToReproduce"
             name="stepsToReproduce"
+            defaultValue={isSample ? sampleBugReport.stepsToReproduce : ""}
             rows={4}
             placeholder={"1. Open the application\n2. Navigate to...\n3. Click..."}
             disabled={isSubmitting}
@@ -281,6 +306,7 @@ export function BugReportForm() {
           <Textarea
             id="environment"
             name="environment"
+            defaultValue={isSample ? sampleBugReport.environment : ""}
             rows={2}
             placeholder="Browser, operating system, device, application version..."
             disabled={isSubmitting}
@@ -294,6 +320,7 @@ export function BugReportForm() {
           <Textarea
             id="errorMessage"
             name="errorMessage"
+            defaultValue={isSample ? sampleBugReport.errorMessage : ""}
             rows={4}
             placeholder="Paste any relevant error messages or stack traces..."
             className="font-mono text-sm"

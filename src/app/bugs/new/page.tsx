@@ -1,8 +1,27 @@
+import { Suspense } from "react";
+
 import { AppHeader } from "@/components/layout/app-header";
 import { AppShell } from "@/components/layout/app-shell";
 import { BugReportForm } from "@/features/bugs/components/bug-report-form";
 
-export default function NewBugReportPage() {
+type NewBugReportPageProps = {
+  searchParams: Promise<{
+    sample?: string;
+  }>;
+};
+
+async function BugReportContent({
+  searchParams,
+}: NewBugReportPageProps) {
+  const params = await searchParams;
+  const isSample = params.sample === "true";
+
+  return <BugReportForm isSample={isSample} />;
+}
+
+export default function NewBugReportPage({
+  searchParams,
+}: NewBugReportPageProps) {
   return (
     <AppShell>
       <div className="mx-auto max-w-4xl space-y-8">
@@ -11,7 +30,15 @@ export default function NewBugReportPage() {
           description="Provide details about the issue so your team can investigate and resolve it."
         />
 
-        <BugReportForm />
+        <Suspense
+          fallback={
+            <div className="rounded-xl border border-border bg-white p-6">
+              Loading bug report form...
+            </div>
+          }
+        >
+          <BugReportContent searchParams={searchParams} />
+        </Suspense>
       </div>
     </AppShell>
   );
