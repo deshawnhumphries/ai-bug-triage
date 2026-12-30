@@ -100,6 +100,73 @@ export function DashboardView({ data }: { data: DashboardData }) {
       </div>
     </section>
 
+      {/* How it works */}
+      <section className="rounded-xl border border-border bg-white p-5">
+        <div>
+          <h2 className="text-base font-semibold text-slate-900">
+            How BugTriage AI works
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            From raw bug report to actionable engineering ticket in four steps.
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {[
+            {
+              step: "01",
+              title: "Submit",
+              description:
+                "Capture the bug report, expected behavior, and reproduction details.",
+              icon: AlertTriangle,
+            },
+            {
+              step: "02",
+              title: "Analyze",
+              description:
+                "Identify severity, categorize the issue, and generate recommended actions.",
+              icon: Activity,
+            },
+            {
+              step: "03",
+              title: "Review",
+              description:
+                "Inspect and edit the AI-generated findings before approving them.",
+              icon: CheckCircle2,
+            },
+            {
+              step: "04",
+              title: "Create ticket",
+              description:
+                "Turn approved findings into an actionable engineering ticket.",
+              icon: Ticket,
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <div key={item.step} className="flex gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                  <Icon className="h-5 w-5" />
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold text-blue-600">
+                    STEP {item.step}
+                  </p>
+                  <h3 className="mt-1 text-sm font-semibold text-slate-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Summary metrics */}
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
