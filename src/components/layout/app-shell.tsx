@@ -1,5 +1,4 @@
-
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { AppMobileNav } from "@/components/layout/app-mobile-nav";
 
@@ -12,12 +11,16 @@ export function AppShell({ children }: AppShellProps) {
     <div className="flex min-h-screen bg-background">
       {/* Desktop sidebar */}
       <div className="sticky top-0 hidden h-screen shrink-0 md:block">
-        <AppSidebar />
+        <Suspense fallback={null}>
+          <AppSidebar />
+        </Suspense>
       </div>
 
       {/* Main application area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <AppMobileNav />
+        <Suspense fallback={null}>
+          <AppMobileNav />
+        </Suspense>
 
         <main className="min-w-0 flex-1">
           <div className="mx-auto w-full max-w-[1440px] p-4 sm:p-6 lg:p-8">
