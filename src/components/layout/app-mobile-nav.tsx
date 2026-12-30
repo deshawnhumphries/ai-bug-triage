@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Bug,
   LayoutDashboard,
@@ -19,6 +20,7 @@ const navigationItems = [
 
 export function AppMobileNav() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
 
   function closeMenu() {
     setIsOpen(false);
@@ -51,12 +53,23 @@ export function AppMobileNav() {
             {navigationItems.map((item) => {
               const Icon = item.icon;
 
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`);
+
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={closeMenu}
-                  className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-100"
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-sm ${
+                    isActive
+                      ? "bg-blue-50 font-medium text-blue-700"
+                      : "text-slate-700 hover:bg-slate-100"
+                  }`}
                 >
                   <Icon className="size-[18px]" />
                   {item.label}
@@ -69,7 +82,12 @@ export function AppMobileNav() {
             <Link
               href="/settings"
               onClick={closeMenu}
-              className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-100"
+              aria-current={pathname === "/settings" ? "page" : undefined}
+              className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-sm ${
+                pathname === "/settings"
+                  ? "bg-blue-50 font-medium text-blue-700"
+                  : "text-slate-700 hover:bg-slate-100"
+              }`}
             >
               <Settings className="size-[18px]" />
               Settings

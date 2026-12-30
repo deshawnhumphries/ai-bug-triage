@@ -1,5 +1,7 @@
+"use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Bug,
   LayoutDashboard,
@@ -13,23 +15,22 @@ const navigationItems = [
     label: "Dashboard",
     href: "/",
     icon: LayoutDashboard,
-    active: true,
   },
   {
     label: "Submit Bug",
     href: "/bugs/new",
     icon: PlusCircle,
-    active: false,
   },
   {
     label: "Tickets",
     href: "/tickets",
     icon: Ticket,
-    active: false,
   },
 ];
 
 export function AppSidebar() {
+  const pathname = usePathname();
+
   return (
     <aside className="flex h-full w-[228px] shrink-0 flex-col border-r border-border bg-white">
       {/* Brand */}
@@ -59,13 +60,19 @@ export function AppSidebar() {
             {navigationItems.map((item) => {
               const Icon = item.icon;
 
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`);
+
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  aria-current={item.active ? "page" : undefined}
+                  aria-current={isActive ? "page" : undefined}
                   className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                    item.active
+                    isActive
                       ? "bg-blue-50 text-blue-700"
                       : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   }`}
